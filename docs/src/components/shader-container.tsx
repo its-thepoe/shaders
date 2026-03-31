@@ -1,9 +1,11 @@
 'use client';
 import { SerializableValue, serializeParams } from '@/helpers/url-serializer';
 import { ShaderDef } from '@/shader-defs/shader-def-types';
-import { Leva } from 'leva';
+import dynamic from 'next/dynamic';
+const Leva = dynamic(() => import('leva').then((mod) => mod.Leva), { ssr: false });
 import { CopyButton } from './copy-button';
 import { useState } from 'react';
+import { useExport } from '@/helpers/use-export';
 
 export function ShaderContainer({
   children,
@@ -13,6 +15,7 @@ export function ShaderContainer({
   currentParams?: Record<string, unknown>;
   shaderDef?: ShaderDef;
 }>) {
+  useExport();
   return (
     <div className="md:mb-24">
       {shaderDef && currentParams && (
